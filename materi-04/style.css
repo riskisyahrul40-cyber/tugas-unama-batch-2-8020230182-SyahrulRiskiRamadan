@@ -1,0 +1,731 @@
+/* =====================================
+1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #F4F1EA;
+    --ink: #14211D;
+    --terracotta: #D94E28;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =====================================
+2. CONTAINER
+===================================== */
+
+.container {
+    width: calc(100% - 48px);
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================================
+3. HEADER
+===================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--cream);
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.logo {
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--terracotta);
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.status-dot,
+.category-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--terracotta);
+}
+
+/* =====================================
+4. HERO SECTION
+===================================== */
+
+.hero {
+    padding-top: 75px;
+    padding-bottom: 35px;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--terracotta);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.label-line {
+    width: 36px;
+    height: 2.5px;
+    background-color: var(--terracotta);
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 35px;
+}
+
+.hero-content h1 {
+    max-width: 700px;
+    font-size: clamp(38px, 5.2vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    color: var(--ink);
+}
+
+.hero-content h1 span {
+    color: var(--terracotta);
+}
+
+.hero-content p {
+    max-width: 580px;
+    margin-top: 20px;
+    color: rgba(20, 33, 29, 0.78);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.project-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    background-color: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.project-counter strong {
+    color: var(--terracotta);
+    font-size: 58px;
+    line-height: 0.95;
+    font-weight: 800;
+}
+
+.project-counter span {
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--ink);
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 52px;
+    padding: 14px 22px;
+    background-color: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+}
+
+.hero-bottom span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+5. GALLERY SECTION
+===================================== */
+
+.gallery-section {
+    padding-top: 40px;
+    padding-bottom: 95px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    padding-bottom: 22px;
+    margin-bottom: 35px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.section-label {
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    position: relative;
+    margin-top: 6px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.section-heading h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3.5px;
+    margin-top: 10px;
+    background-color: var(--terracotta);
+    border-radius: 2px;
+}
+
+.section-heading h2 span {
+    color: var(--terracotta);
+}
+
+.section-description {
+    max-width: 310px;
+    color: rgba(20, 33, 29, 0.78);
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* =====================================
+6. GRID LAYOUT
+   DEFAULT: 1 KOLOM
+===================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    align-items: stretch;
+}
+
+/* =====================================
+7. PROJECT CARD
+===================================== */
+
+.project-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 12px;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    animation: card-enter 0.65s ease both;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background-color: var(--terracotta);
+    z-index: 2;
+    transition: width 0.35s ease;
+}
+
+.project-card:hover::before {
+    width: 100%;
+}
+
+.project-card:hover {
+    transform: translate(-4px, -6px);
+    border-color: var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* =====================================
+8. PROJECT IMAGE
+===================================== */
+
+.project-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+.project-number {
+    position: absolute;
+    z-index: 1;
+    bottom: 13px;
+    left: 14px;
+    padding: 4px 10px;
+    background-color: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+9. PROJECT CONTENT
+===================================== */
+
+.project-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.project-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.project-content h3 {
+    margin-top: 11px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 800;
+    transition: color 0.3s ease;
+}
+
+.project-card:hover .project-content h3 {
+    color: var(--terracotta);
+}
+
+.project-content > p {
+    flex: 1;
+    min-height: 70px;
+    color: rgba(20, 33, 29, 0.78);
+    font-size: 12.5px;
+    line-height: 1.85;
+}
+
+/* =====================================
+10. PROJECT FOOTER - FLEXBOX
+===================================== */
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(20, 33, 29, 0.25);
+}
+
+.project-type {
+    color: rgba(20, 33, 29, 0.7);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: var(--ink);
+    color: var(--cream);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.detail-link span {
+    font-size: 14px;
+}
+
+.detail-link:hover {
+    background-color: var(--terracotta);
+    color: var(--cream);
+    transform: translateX(3px);
+}
+
+/* =====================================
+11. KEYBOARD FOCUS
+===================================== */
+
+a:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* =====================================
+12. DETAIL PANEL (MODAL)
+===================================== */
+
+.detail-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    place-items: center;
+    padding: 20px;
+    background-color: rgba(20, 33, 29, 0.88);
+}
+
+.detail-panel:target {
+    display: grid;
+}
+
+.detail-box {
+    width: 100%;
+    max-width: 540px;
+    padding: 38px;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background-color: var(--cream);
+    color: var(--ink);
+    box-shadow: 10px 10px 0 var(--terracotta);
+    animation: card-enter 0.35s ease both;
+}
+
+.detail-label {
+    color: var(--terracotta);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.detail-box h2 {
+    margin-top: 12px;
+    margin-bottom: 14px;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.detail-box p {
+    margin-bottom: 28px;
+    color: rgba(20, 33, 29, 0.82);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.close-detail {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--terracotta);
+    color: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.close-detail:hover {
+    background-color: var(--ink);
+    transform: translate(-2px, -2px);
+}
+
+/* =====================================
+13. FOOTER
+===================================== */
+
+.site-footer {
+    background-color: var(--ink);
+    color: var(--cream);
+    border-top: 1.5px solid var(--ink);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.footer-content p {
+    color: rgba(244, 241, 234, 0.78);
+    font-size: 12px;
+}
+
+.footer-content span {
+    color: var(--terracotta);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+14. ENTRANCE ANIMATION
+===================================== */
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-card:nth-child(2) { animation-delay: 0.10s; }
+.project-card:nth-child(3) { animation-delay: 0.15s; }
+.project-card:nth-child(4) { animation-delay: 0.20s; }
+.project-card:nth-child(5) { animation-delay: 0.25s; }
+.project-card:nth-child(6) { animation-delay: 0.30s; }
+
+/* =====================================
+15. TABLET
+   MULAI 640 PX: 2 KOLOM
+===================================== */
+
+@media (min-width: 640px) {
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+}
+
+/* =====================================
+16. DESKTOP
+   MULAI 1024 PX: 3 KOLOM
+===================================== */
+
+@media (min-width: 1024px) {
+
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+    }
+
+    .hero {
+        padding-top: 85px;
+    }
+
+}
+
+/* =====================================
+17. SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .header-content {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-info {
+        padding: 4px 10px;
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .project-counter {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+    }
+
+    .project-counter strong {
+        font-size: 38px;
+    }
+
+    .project-counter span {
+        margin-top: 0;
+    }
+
+    .hero-bottom {
+        margin-top: 35px;
+        padding: 12px 16px;
+    }
+
+    .hero-bottom span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .gallery-section {
+        padding-top: 30px;
+        padding-bottom: 60px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .section-description {
+        text-align: left;
+        font-size: 12px;
+    }
+
+    .project-grid {
+        gap: 22px;
+    }
+
+    .project-content {
+        padding: 18px;
+    }
+
+    .project-content h3 {
+        font-size: 20px;
+    }
+
+    .detail-box {
+        padding: 26px 22px;
+    }
+
+    .detail-box h2 {
+        font-size: 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+/* =====================================
+18. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

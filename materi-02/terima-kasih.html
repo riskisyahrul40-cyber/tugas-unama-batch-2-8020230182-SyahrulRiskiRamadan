@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih — Workshop bersama Riski</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #0a1929;
+            --navy-soft: #0f2438;
+            --navy-deep: #061220;
+            --blue: #3b82f6;
+            --blue-bright: #60a5fa;
+            --blue-glow: rgba(59, 130, 246, 0.35);
+            --white: #ffffff;
+            --white-70: rgba(255, 255, 255, 0.7);
+            --white-50: rgba(255, 255, 255, 0.5);
+            --white-25: rgba(255, 255, 255, 0.25);
+            --white-10: rgba(255, 255, 255, 0.1);
+            --border: rgba(96, 165, 250, 0.15);
+            --border-hover: rgba(96, 165, 250, 0.4);
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--navy);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            line-height: 1.7;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.18), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.12), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 36, 56, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 56px 48px;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 28px;
+            filter: drop-shadow(0 0 24px var(--blue-glow));
+        }
+
+        .success-icon svg { width: 100%; height: 100%; }
+
+        .success-icon circle {
+            stroke-dasharray: 151;
+            stroke-dashoffset: 151;
+            animation: draw-circle 1s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .success-icon path {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: draw-check 0.5s 0.9s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        @keyframes draw-circle { to { stroke-dashoffset: 0; } }
+        @keyframes draw-check  { to { stroke-dashoffset: 0; } }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            color: var(--white);
+        }
+
+        /* Satu warna solid untuk teks aksen */
+        h1 .accent { color: var(--blue-bright); }
+
+        .lead {
+            color: var(--white-70);
+            font-size: 15px;
+            margin-bottom: 32px;
+            max-width: 380px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .lead strong { color: var(--white); font-weight: 600; }
+
+        .data-card {
+            background: rgba(6, 18, 32, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .data-card-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white-50);
+            margin-bottom: 16px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--white-10);
+            font-size: 14px;
+        }
+
+        .data-row:last-child { border-bottom: none; }
+
+        .data-row .label { color: var(--white-50); }
+
+        .data-row .value {
+            color: var(--white);
+            font-weight: 600;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .data-row .value.empty {
+            color: var(--white-25);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 30px var(--blue-glow);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            background: var(--blue-bright);
+            box-shadow: 0 12px 40px var(--blue-glow);
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 40px 28px; }
+            h1 { font-size: 24px; }
+            .success-icon { width: 90px; height: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <div class="success-icon">
+            <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="26" r="24"
+                        fill="none"
+                        stroke="#3b82f6"
+                        stroke-width="2.5"/>
+                <path d="M14 27l8 8 16-16"
+                      fill="none"
+                      stroke="#60a5fa"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <h1>Terima Kasih!<br><span class="accent">Pendaftaran Berhasil</span></h1>
+
+        <p class="lead">
+            Kursi kamu sudah teramankan. <strong>Riski</strong> akan
+            menghubungi kamu melalui email dengan detail workshop.
+        </p>
+
+        <div class="data-card">
+            <div class="data-card-title">Detail Pendaftaran</div>
+            <div class="data-row">
+                <span class="label">Nama</span>
+                <span class="value" id="v-nama">—</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Email</span>
+                <span class="value" id="v-email">—</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Kelas</span>
+                <span class="value" id="v-kelas">—</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Tipe Peserta</span>
+                <span class="value" id="v-tipe">—</span>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Kembali ke Beranda
+        </a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const kelasMap = {
+            pemula:   'Web Dasar — Pemula',
+            menengah: 'Web Menengah',
+            lanjutan: 'Web Lanjutan'
+        };
+        const tipeMap = {
+            mahasiswa: 'Mahasiswa',
+            umum:      'Umum',
+            dosen:     'Dosen / Staf'
+        };
+
+        const setVal = (id, value) => {
+            const el = document.getElementById(id);
+            if (value && value.trim()) {
+                el.textContent = value;
+                el.classList.remove('empty');
+            } else {
+                el.textContent = '—';
+                el.classList.add('empty');
+            }
+        };
+
+        setVal('v-nama',  params.get('nama'));
+        setVal('v-email', params.get('email'));
+        setVal('v-kelas', kelasMap[params.get('kelas')] || params.get('kelas'));
+        setVal('v-tipe',  tipeMap[params.get('tipe_peserta')] || params.get('tipe_peserta'));
+    </script>
+
+</body>
+</html>

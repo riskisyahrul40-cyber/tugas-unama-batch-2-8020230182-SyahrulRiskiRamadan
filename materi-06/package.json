@@ -1,0 +1,15 @@
+{
+  "name": "form-pendaftaran-tailwind-v4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyek Form Pendaftaran Terang & Gelap - Materi 06 Tailwind CSS Lanjutan",
+  "scripts": {
+    "start": "tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./src/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^4.0.0"
+  }
+}

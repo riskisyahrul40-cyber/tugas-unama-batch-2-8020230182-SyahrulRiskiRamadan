@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checklist Persiapan Workshop - Materi 11 DOM dan Event">
+    <title>Checklist Workshop | Syahrul Riski Ramadan</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="card-header">
+            <span class="badge">MATERI 11 · DOM &amp; EVENT</span>
+            <h1>Checklist <span>Workshop.</span></h1>
+            <p class="subtitle">Catat, tandai, dan kelola perlengkapan sebelum sesi workshop dimulai.</p>
+        </header>
+
+        <form id="form-checklist" class="form-row" novalidate>
+            <label for="input-judul" class="sr-only">Judul persiapan workshop</label>
+            <input type="text"
+                   id="input-judul"
+                   placeholder="Contoh: Siapkan laptop"
+                   autocomplete="off"
+                   required>
+            <button type="submit" class="btn-tambah">Tambah</button>
+        </form>
+        <p id="pesan-error" class="error-text" role="alert" hidden>
+            Judul persiapan tidak boleh kosong atau hanya berisi spasi.
+        </p>
+
+        <div class="status-bar">
+            <span id="jumlah-aktif" class="counter-badge">0 item aktif</span>
+        </div>
+
+        <div id="pesan-kosong" class="empty-state">
+            Belum ada item persiapan workshop. Tambahkan item pertama di atas.
+        </div>
+
+        <ul id="daftar-checklist" class="checklist-list" aria-live="polite"></ul>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

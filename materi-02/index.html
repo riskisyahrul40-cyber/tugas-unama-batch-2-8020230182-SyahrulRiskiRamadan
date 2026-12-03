@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Web Dasar — bersama Riski</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ================================
+           PALETTE — HANYA 3 WARNA
+           navy · biru · putih
+        ================================ */
+        :root {
+            /* 1. NAVY */
+            --navy: #0a1929;
+            --navy-soft: #0f2438;
+            --navy-deep: #061220;
+
+            /* 2. BIRU */
+            --blue: #3b82f6;
+            --blue-bright: #60a5fa;
+            --blue-glow: rgba(59, 130, 246, 0.35);
+
+            /* 3. PUTIH (opacity = turunan putih) */
+            --white: #ffffff;
+            --white-90: rgba(255, 255, 255, 0.9);
+            --white-70: rgba(255, 255, 255, 0.7);
+            --white-50: rgba(255, 255, 255, 0.5);
+            --white-25: rgba(255, 255, 255, 0.25);
+            --white-10: rgba(255, 255, 255, 0.1);
+
+            /* Line & surface dari campuran biru-putih */
+            --border: rgba(96, 165, 250, 0.15);
+            --border-hover: rgba(96, 165, 250, 0.4);
+            --surface: rgba(15, 36, 56, 0.55);
+            --surface-hover: rgba(15, 36, 56, 0.85);
+
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --radius: 20px;
+        }
+
+        /* ================================
+           RESET
+        ================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--navy);
+            color: var(--white);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ================================
+           SCROLL PROGRESS (biru solid)
+        ================================ */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: var(--blue);
+            z-index: 9999;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 12px var(--blue-glow);
+        }
+
+        /* ================================
+           BACKGROUND GLOW — hanya biru
+        ================================ */
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(96, 165, 250, 0.12), transparent 50%);
+        }
+
+        /* Grain halus */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header, main, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================================
+           HEADER
+        ================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: rgba(10, 25, 41, 0.75);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            background: var(--blue);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--white);
+            font-size: 19px;
+            box-shadow: 0 6px 24px var(--blue-glow);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white-70);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+            background: var(--white-10);
+        }
+
+        /* ================================
+           HERO
+        ================================ */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 32px 80px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--border-hover);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--blue-bright);
+            margin-bottom: 30px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
+            70%  { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6.5vw, 5rem);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .hero h1 .accent {
+            color: var(--blue-bright);
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--white-70);
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 70px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: var(--font-body);
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: var(--white);
+            box-shadow: 0 8px 30px var(--blue-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--blue-bright);
+            box-shadow: 0 12px 40px var(--blue-glow);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-ghost:hover {
+            background: var(--white-10);
+            border-color: var(--blue);
+        }
+
+        /* HERO STATS */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat { text-align: center; }
+
+        .stat strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            color: var(--blue-bright);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            font-size: 13px;
+            color: var(--white-50);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* ================================
+           SECTIONS
+        ================================ */
+        section.content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 32px;
+        }
+
+        .section-head {
+            margin-bottom: 50px;
+            max-width: 640px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--border-hover);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue-bright);
+            margin-bottom: 18px;
+        }
+
+        .section-head h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .section-head p {
+            color: var(--white-70);
+            font-size: 16px;
+        }
+
+        /* ================================
+           TABLE
+        ================================ */
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        caption {
+            padding: 22px 28px;
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border);
+        }
+
+        caption::before {
+            content: "📅  ";
+        }
+
+        thead th {
+            padding: 16px 28px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--white-50);
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody td {
+            padding: 22px 28px;
+            font-size: 14px;
+            color: var(--white-90);
+            border-bottom: 1px solid var(--white-10);
+        }
+
+        tbody tr { transition: background 0.25s; }
+        tbody tr:hover { background: rgba(59, 130, 246, 0.08); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .session-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid var(--border-hover);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue-bright);
+        }
+
+        .time-text {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: var(--blue-bright);
+            font-weight: 600;
+        }
+
+        /* ================================
+           MEDIA
+        ================================ */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .media-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            backdrop-filter: blur(18px);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .media-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .media-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid var(--border-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--blue-bright);
+            margin-bottom: 18px;
+        }
+
+        .media-card h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+            color: var(--white);
+        }
+
+        .media-card p {
+            font-size: 14px;
+            color: var(--white-70);
+            margin-bottom: 20px;
+        }
+
+        .media-frame {
+            padding: 3px;
+            background: var(--blue);
+            border-radius: 14px;
+        }
+
+        .media-frame video,
+        .media-frame audio {
+            width: 100%;
+            display: block;
+            border-radius: 11px;
+            background: var(--navy-deep);
+        }
+
+        .media-frame video { aspect-ratio: 16/9; }
+
+        .media-note {
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--white-50);
+            font-family: 'Courier New', monospace;
+            padding: 6px 10px;
+            background: var(--white-10);
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* ================================
+           FORM
+        ================================ */
+        .form-container { max-width: 720px; }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 44px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .field {
+            margin-bottom: 24px;
+            border: none;
+        }
+
+        /* 
+           FIX CSS SPECIFICITY: 
+           Menggunakan :not(.checkbox-wrapper) agar style label standar 
+           tidak merusak layout flexbox pada kotak centang.
+        */
+        .field > label:not(.checkbox-wrapper),
+        .field > legend {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+            letter-spacing: 0.2px;
+        }
+
+        .field input[type="text"],
+        .field input[type="email"] {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(10, 25, 41, 0.6);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .field input::placeholder { color: var(--white-50); }
+
+        .field input:focus {
+            border-color: var(--blue);
+            background: rgba(10, 25, 41, 0.9);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+        }
+
+        /* SELECT */
+        .select-wrap { position: relative; }
+
+        .select-wrap::after {
+            content: "";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid var(--white-70);
+            border-bottom: 2px solid var(--white-70);
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        .field select {
+            width: 100%;
+            padding: 15px 48px 15px 18px;
+            background: rgba(10, 25, 41, 0.6);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .field select:focus {
+            border-color: var(--blue);
+            background: rgba(10, 25, 41, 0.9);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+        }
+
+        .field select option {
+            background: var(--navy-soft);
+            color: var(--white);
+            padding: 10px;
+        }
+
+        /* RADIO CARDS */
+        .radio-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .radio-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .radio-card-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            background: rgba(10, 25, 41, 0.6);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--white-70);
+            transition: all 0.25s;
+        }
+
+        .radio-card:hover .radio-card-content {
+            border-color: var(--border-hover);
+        }
+
+        .radio-card input:checked + .radio-card-content {
+            border-color: var(--blue);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--white);
+        }
+
+        .radio-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--white-25);
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .radio-card input:checked + .radio-card-content .radio-dot {
+            border-color: var(--blue);
+        }
+
+        .radio-card input:checked + .radio-card-content .radio-dot::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        /* ================================
+           CHECKBOX (FIXED)
+        ================================ */
+        .checkbox-wrapper {
+            display: flex; /* Memastikan layout flexbox berjalan */
+            align-items: flex-start;
+            gap: 14px;
+            cursor: pointer;
+            padding: 18px;
+            background: rgba(10, 25, 41, 0.6);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--white-70);
+            line-height: 1.55;
+            transition: all 0.25s;
+        }
+
+        .checkbox-wrapper:hover {
+            border-color: var(--border-hover);
+        }
+
+        .checkbox-wrapper:has(input:checked) {
+            border-color: var(--blue);
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--white);
+        }
+
+        .checkbox-wrapper input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .checkbox-box {
+            display: block; /* FIX: Memastikan span dirender sebagai kotak */
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--white-25);
+            border-radius: 6px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.25s;
+            margin-top: 2px;
+        }
+
+        .checkbox-box::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid var(--white);
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .checkbox-wrapper input:checked + .checkbox-box {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .checkbox-wrapper input:checked + .checkbox-box::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        .checkbox-wrapper strong {
+            color: var(--blue-bright);
+        }
+
+        /* SUBMIT */
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 32px;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 30px var(--blue-glow);
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            background: var(--blue-bright);
+            box-shadow: 0 12px 40px var(--blue-glow);
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        /* SLOTS INFO */
+        .slots-info {
+            margin-top: 24px;
+            padding: 18px 20px;
+            background: rgba(59, 130, 246, 0.06);
+            border: 1px solid var(--border-hover);
+            border-radius: 12px;
+        }
+
+        .slots-bar {
+            height: 6px;
+            background: var(--white-10);
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .slots-fill {
+            height: 100%;
+            background: var(--blue);
+            border-radius: 100px;
+            box-shadow: 0 0 12px var(--blue-glow);
+            animation: grow 2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes grow {
+            from { width: 0 !important; }
+        }
+
+        .slots-info p {
+            font-size: 13px;
+            color: var(--white-70);
+            margin: 0;
+        }
+
+        .slots-info strong { color: var(--blue-bright); }
+
+        /* ================================
+           FOOTER
+        ================================ */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 32px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--white-50);
+            background: var(--navy-deep);
+        }
+
+        footer strong { color: var(--white); font-weight: 600; }
+        footer .dot { color: var(--blue-bright); }
+
+        /* ================================
+           REVEAL
+        ================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================================
+           RESPONSIVE
+        ================================ */
+        @media (max-width: 900px) {
+            .media-grid { grid-template-columns: 1fr; }
+            .radio-cards { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            nav { padding: 14px 20px; }
+            nav a { padding: 6px 10px; font-size: 13px; }
+
+            .hero { padding: 60px 20px 50px; }
+            .hero-stats { gap: 30px; padding-top: 30px; }
+            .stat strong { font-size: 30px; }
+
+            section.content-section { padding: 50px 20px; }
+            .form-card { padding: 28px 22px; }
+
+            thead th, tbody td {
+                padding: 14px 16px;
+                font-size: 12px;
+            }
+
+            caption { padding: 16px 18px; font-size: 13px; }
+        }
+
+        @media (max-width: 500px) {
+            nav ul li:not(:last-child) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress"></div>
+    <div class="bg-glow"></div>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="brand">
+                <div class="brand-mark">R</div>
+                <span>Riski</span>
+            </div>
+            <ul>
+                <li><a href="#jadwal">Jadwal</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#pendaftaran">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                Pendaftaran Batch 2 — Terbatas
+            </div>
+
+            <h1>
+                Workshop <span class="accent">Web Dasar</span><br>
+                bersama Riski
+            </h1>
+
+            <p class="hero-sub">
+                Kuasai HTML, CSS, dan praktik langsung membangun website
+                modern dalam satu hari intensif bersama mentor berpengalaman.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#pendaftaran" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Daftar Sekarang
+                </a>
+                <a href="#jadwal" class="btn btn-ghost">
+                    <i class="fas fa-calendar"></i>
+                    Lihat Jadwal
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat"><strong>3</strong><span>Sesi</span></div>
+                <div class="stat"><strong>6+</strong><span>Jam Materi</span></div>
+                <div class="stat"><strong>50</strong><span>Kursi</span></div>
+            </div>
+        </section>
+
+        <!-- JADWAL -->
+        <section class="content-section" id="jadwal">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 — Jadwal</span>
+                <h2>Rangkaian Workshop</h2>
+                <p>Tiga sesi terstruktur dari dasar hingga praktik langsung.</p>
+            </div>
+
+            <div class="table-card reveal">
+                <table>
+                    <caption>Jadwal Workshop Web Dasar — Sabtu, 12 Desember 2026</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Sesi</th>
+                            <th scope="col">Waktu</th>
+                            <th scope="col">Materi</th>
+                            <th scope="col">Pemateri</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="session-tag"><i class="fas fa-circle-play"></i> Sesi 1</span></td>
+                            <td><span class="time-text">09.00 — 10.00</span></td>
+                            <td>HTML Dasar &amp; Struktur Semantik</td>
+                            <td>Riski</td>
+                        </tr>
+                        <tr>
+                            <td><span class="session-tag"><i class="fas fa-circle-play"></i> Sesi 2</span></td>
+                            <td><span class="time-text">10.00 — 11.00</span></td>
+                            <td>CSS Dasar &amp; Layout Responsif</td>
+                            <td>Riski</td>
+                        </tr>
+                        <tr>
+                            <td><span class="session-tag"><i class="fas fa-circle-play"></i> Sesi 3</span></td>
+                            <td><span class="time-text">11.00 — 12.30</span></td>
+                            <td>Praktik Langsung &amp; Studi Kasus</td>
+                            <td>Riski</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MEDIA -->
+        <section class="content-section" id="media">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 — Media</span>
+                <h2>Suasana Workshop</h2>
+                <p>Dengarkan pengantar dan lihat cuplikan kegiatan workshop sebelumnya.</p>
+            </div>
+
+            <div class="media-grid">
+                <div class="media-card reveal">
+                    <div class="media-icon"><i class="fas fa-video"></i></div>
+                    <h3>Video Suasana</h3>
+                    <p>Cuplikan singkat kegiatan workshop dari sesi sebelumnya.</p>
+                    <div class="media-frame">
+                        <video controls preload="metadata">
+                            <source src="assets/video-workshop.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                    </div>
+                    <div class="media-note">assets/video-workshop.mp4</div>
+                </div>
+
+                <div class="media-card reveal">
+                    <div class="media-icon"><i class="fas fa-headphones"></i></div>
+                    <h3>Audio Pengantar</h3>
+                    <p>Rekaman singkat pengantar materi oleh Riski.</p>
+                    <div class="media-frame">
+                        <audio controls preload="metadata">
+                            <source src="assets/audio-workshop.mp3" type="audio/mpeg">
+                            Browser Anda tidak mendukung pemutar audio HTML5.
+                        </audio>
+                    </div>
+                    <div class="media-note">assets/audio-workshop.mp3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section class="content-section" id="pendaftaran">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 — Pendaftaran</span>
+                <h2>Amankan Kursi Kamu</h2>
+                <p>Isi data berikut. Riski akan menghubungi kamu setelah pendaftaran terkonfirmasi.</p>
+            </div>
+
+            <div class="form-container reveal">
+                <form class="form-card" action="terima-kasih.html" method="GET">
+
+                    <div class="field">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama"
+                               placeholder="Riski Pratama" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="riski@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="kelas">Pilihan Kelas</label>
+                        <div class="select-wrap">
+                            <select id="kelas" name="kelas" required>
+                                <option value="" disabled selected>Pilih kelas kamu</option>
+                                <option value="pemula">Web Dasar — Pemula</option>
+                                <option value="menengah">Web Menengah</option>
+                                <option value="lanjutan">Web Lanjutan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Tipe Peserta</legend>
+                        <div class="radio-cards">
+                            <label class="radio-card">
+                                <input type="radio" name="tipe_peserta" value="mahasiswa" required>
+                                <span class="radio-card-content">
+                                    <span class="radio-dot"></span>
+                                    Mahasiswa
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="tipe_peserta" value="umum">
+                                <span class="radio-card-content">
+                                    <span class="radio-dot"></span>
+                                    Umum
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="tipe_peserta" value="dosen">
+                                <span class="radio-card-content">
+                                    <span class="radio-dot"></span>
+                                    Dosen / Staf
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="setuju" name="setuju" value="ya" required>
+                            <span class="checkbox-box"></span>
+                            <span>Saya menyetujui <strong>syarat dan ketentuan</strong> workshop yang ditetapkan oleh Riski.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Daftar Sekarang
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="slots-info">
+                        <div class="slots-bar">
+                            <div class="slots-fill" style="width: 70%"></div>
+                        </div>
+                        <p><strong>35</strong> dari <strong>50</strong> kursi sudah terisi — amankan sisanya!</p>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            © 2026 <strong>Riski</strong><span class="dot">.</span>
+            Workshop Web Dasar — Materi 02 HTML Semantik &amp; Form
+        </p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const win = document.documentElement;
+            const scrolled = (win.scrollTop / (win.scrollHeight - win.clientHeight)) * 100;
+            document.querySelector('.scroll-progress').style.width = scrolled + '%';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

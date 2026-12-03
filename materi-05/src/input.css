@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+    --color-pure: #FFFFFF;
+    --color-sage: #4A826B;
+    --color-pine: #1E2E28;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-pure);
+        color: var(--color-pine);
+        font-family: var(--font-sans);
+    }
+}

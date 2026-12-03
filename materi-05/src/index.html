@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Katalog Kelas Pengembangan Web - Materi 05 Tailwind CSS Dasar">
+    <title>Katalog Kelas | Syahrul Riski Ramadan</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+<body class="min-h-screen bg-pure text-pine antialiased overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-pure border-b-2 border-pine">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+            <a href="#beranda" class="font-serif text-2xl font-bold tracking-tight text-pine">
+                KelasWeb<span class="text-sage">.</span>
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-8 text-xs font-bold tracking-widest uppercase">
+                <a href="#beranda" class="hover:text-sage transition-colors">Beranda</a>
+                <a href="#katalog" class="hover:text-sage transition-colors">Katalog Kelas</a>
+                <a href="#pendaftaran" class="hover:text-sage transition-colors">Pendaftaran</a>
+            </nav>
+
+            <div class="flex items-center gap-2 px-3.5 py-1.5 border border-pine rounded-full text-[11px] font-bold tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                Batch 2026
+            </div>
+        </div>
+    </header>
+
+    <main id="beranda">
+
+        <!-- HERO -->
+        <section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-16">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-xs font-extrabold tracking-[0.2em] uppercase text-sage mb-4">
+                        WORKSHOP &amp; BOOTCAMP INTENSIF
+                    </span>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-pine">
+                        Katalog <span class="text-sage italic">Kelas.</span>
+                    </h1>
+
+                    <p class="mt-5 text-sm sm:text-base text-pine/75 leading-relaxed max-w-xl">
+                        Pelajari fondasi pengembangan web modern langkah demi langkah.
+                        Pilih modul kelas sesuai kebutuhan belajarmu, mulai dari struktur
+                        HTML dasar hingga membangun antarmuka interaktif dengan React.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#katalog"
+                           class="inline-flex items-center gap-3 px-6 py-3.5 bg-sage text-pure text-xs font-bold tracking-wider uppercase border-2 border-pine rounded-lg shadow-[4px_4px_0_#1E2E28] hover:bg-pine hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                            Pilih Kelas Sekarang <span>↗</span>
+                        </a>
+
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center px-6 py-3.5 bg-pure text-pine text-xs font-bold tracking-wider uppercase border-2 border-pine rounded-lg hover:bg-pine hover:text-pure transition-colors">
+                            Info Pendaftaran
+                        </a>
+                    </div>
+                </div>
+
+                <!-- HERO COUNTER BOX -->
+                <div class="self-start md:self-auto shrink-0 px-7 py-6 bg-pure border-2 border-pine rounded-xl shadow-[8px_8px_0_#4A826B]">
+                    <span class="block text-[10px] font-extrabold tracking-[0.2em] uppercase text-sage">
+                        MODUL TERSEDIA
+                    </span>
+                    <strong class="block font-serif text-6xl sm:text-7xl font-bold text-pine leading-none my-2">
+                        06
+                    </strong>
+                    <span class="block pt-2.5 border-t border-pine/20 text-[10px] font-bold tracking-[0.18em] uppercase text-pine">
+                        KELAS PRAKTIK
+                    </span>
+                </div>
+            </div>
+
+            <!-- STRIP INFO -->
+            <div class="mt-14 px-6 py-4 bg-pine text-pure rounded-lg flex flex-wrap items-center justify-between gap-4 text-[11px] font-bold tracking-[0.18em] uppercase">
+                <span>01 / FUNDAMENTAL WEB</span>
+                <span>02 / STYLING &amp; UTILITY</span>
+                <span>03 / INTERACTIVE FRONTEND</span>
+            </div>
+        </section>
+
+        <!-- KATALOG KELAS (GRID 1 -> SM:2 -> LG:3) -->
+        <section id="katalog" class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-10 border-b-2 border-pine">
+                <div>
+                    <span class="text-xs font-extrabold tracking-[0.2em] uppercase text-sage">
+                        DAFTAR MODUL
+                    </span>
+                    <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-bold text-pine">
+                        Pilihan <span class="text-sage italic">Kelas.</span>
+                    </h2>
+                </div>
+
+                <p class="text-xs sm:text-sm text-pine/75 max-w-md leading-relaxed">
+                    Enam kelas terstruktur dengan durasi belajar terukur dan latihan studi kasus langsung.
+                </p>
+            </div>
+
+            <!-- GRID RESPONSIF: 1 KOLOM (DEFAULT), 2 KOLOM (SM), 3 KOLOM (LG) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- KELAS 1: HTML DASAR -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#1E2E28] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-pine text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 01
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                90 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            HTML Dasar
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Mempelajari struktur dokumen web, tag semantik modern,
+                            penyusunan tabel jadwal, integrasi media, serta pembuatan formulir.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Pemula</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KELAS 2: CSS DASAR -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#1E2E28] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-pine text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 02
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                90 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            CSS Dasar
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Mengatur tipografi, palet warna, box model, tata letak
+                            Flexbox dan CSS Grid, serta desain responsif untuk berbagai ukuran layar.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Pemula</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KELAS 3: TAILWIND -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#4A826B] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-sage text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 03 · POPULER
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                120 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            Tailwind
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Membangun antarmuka website secara cepat menggunakan pendekatan
+                            utility-first Tailwind CSS v4, kustomisasi tema, dan breakpoint mobile-first.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Menengah</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KELAS 4: JAVASCRIPT -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#1E2E28] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-pine text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 04
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                120 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            JavaScript
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Memahami logika pemrograman web modern mulai dari variabel,
+                            tipe data, fungsi, pengolahan array dan objek, hingga ES6+.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Menengah</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KELAS 5: DOM -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#1E2E28] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-pine text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 05
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                90 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            DOM
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Manipulasi elemen HTML secara dinamis menggunakan JavaScript,
+                            penanganan event klik dan input pengguna, serta validasi interaktif.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Menengah</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- KELAS 6: REACT -->
+                <article class="flex flex-col justify-between bg-pure border-2 border-pine rounded-xl p-6 shadow-[6px_6px_0_#1E2E28] hover:-translate-x-1 hover:-translate-y-1.5 transition-transform">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pine/15">
+                            <span class="px-2.5 py-1 bg-pine text-pure text-[10px] font-bold tracking-widest uppercase rounded">
+                                MODUL 06
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sage">
+                                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                120 menit
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-serif text-2xl font-bold text-pine">
+                            React
+                        </h3>
+
+                        <p class="mt-3 text-sm text-pine/75 leading-relaxed">
+                            Membangun aplikasi web berbasis komponen reusable, pengelolaan
+                            state dan props, serta integrasi data dengan React Hooks.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pine/15 flex items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-pine/70">Level Lanjutan</span>
+                        <a href="#pendaftaran"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sage text-pure text-xs font-bold rounded-md border border-pine hover:bg-pine transition-colors">
+                            Daftar Kelas <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INFORMASI PENDAFTARAN (TUJUAN TAUTAN KARTU) -->
+        <section id="pendaftaran" class="bg-pine text-pure border-t-2 border-pine py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+                <div class="max-w-xl">
+                    <span class="inline-block text-xs font-extrabold tracking-[0.2em] uppercase text-sage mb-3">
+                        INFORMASI PENDAFTARAN
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Siap Mulai Belajar <span class="text-sage italic">Web Development?</span>
+                    </h2>
+                    <p class="mt-4 text-sm text-pure/80 leading-relaxed">
+                        Pendaftaran terbuka untuk mahasiswa dan umum. Setiap peserta mendapatkan
+                        modul praktik, rekaman sesi, dan pendampingan proyek akhir bersama mentor.
+                    </p>
+                </div>
+
+                <div class="w-full md:w-auto bg-pure text-pine border-2 border-sage rounded-xl p-6 sm:p-8 shadow-[6px_6px_0_#4A826B]">
+                    <p class="text-xs font-extrabold tracking-widest uppercase text-sage">
+                        KONFIRMASI PESERTA
+                    </p>
+                    <p class="mt-2 font-serif text-xl font-bold">
+                        Kuota Terbatas — 30 Peserta / Kelas
+                    </p>
+                    <p class="mt-2 text-xs text-pine/75">
+                        Jadwal setiap Sabtu &amp; Minggu · Pukul 09.00 WIB
+                    </p>
+                    <a href="mailto:riskisyahrul40@gmail.com?subject=Pendaftaran%20Katalog%20Kelas%20Web"
+                       class="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-sage text-pure text-xs font-bold tracking-wider uppercase border-2 border-pine rounded-lg hover:bg-pine transition-colors">
+                        Daftar via Email <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-pure border-t-2 border-pine">
+        <div class="max-w-6xl mx-auto px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="#beranda" class="font-serif text-xl font-bold text-pine">
+                KelasWeb<span class="text-sage">.</span>
+            </a>
+
+            <p class="text-xs text-pine/75">
+                © 2026 Syahrul Riski Ramadan. Materi 05 · Tailwind CSS Dasar.
+            </p>
+
+            <a href="#beranda"
+               class="px-3.5 py-1.5 border border-pine rounded text-xs font-bold hover:bg-sage hover:text-pure hover:border-sage transition-colors">
+                Ke Atas ↑
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

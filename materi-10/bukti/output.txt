@@ -1,0 +1,30 @@
+$ node pengguna.js --demo
+=== DEMO CALLBACK (setTimeout) ===
+1. Mulai proses antrean
+2. Kode setelah setTimeout dieksekusi lebih dulu
+3. Callback selesai dijalankan setelah 200ms
+
+=== DEMO PROMISE (.then / .catch / .finally) ===
+[Resolve] Server siap menerima request.
+[Finally] Pengecekan pertama selesai.
+[Reject] Timeout saat menghubungi server.
+[Finally] Pengecekan kedua selesai.
+
+$ node pengguna.js 1
+Memuat pengguna 1...
+Nama: Andi Pratama
+Email: andi@example.com
+Pencarian selesai.
+
+$ node pengguna.js 9999
+Memuat pengguna 9999...
+Pengguna tidak ditemukan.
+Pencarian selesai.
+
+$ node pengguna.js abc
+Input ID "abc" tidak valid: gunakan bilangan bulat positif.
+
+$ node pengguna.js 1 --offline
+Memuat pengguna 1...
+Gangguan request: Koneksi jaringan terputus (simulasi offline).
+Pencarian selesai.

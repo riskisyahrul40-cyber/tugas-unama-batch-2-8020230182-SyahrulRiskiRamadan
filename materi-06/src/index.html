@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Form Pendaftaran Kelas Terang & Gelap - Materi 06 Tailwind CSS Lanjutan">
+    <title>Form Pendaftaran | Syahrul Riski Ramadan</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+<body class="min-h-screen bg-mist text-pine dark:bg-pine dark:text-mist transition-colors duration-200 antialiased">
+
+    <!-- HEADER -->
+    <header class="border-b-2 border-pine dark:border-mist/20 bg-white dark:bg-pine">
+        <div class="max-w-3xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+            <a href="#" class="font-serif text-2xl font-bold tracking-tight text-pine dark:text-white">
+                KelasWeb<span class="text-sage">.</span>
+            </a>
+
+            <!-- TOMBOL PENGALIH TEMA (TOGGLE CLASS 'dark' PADA <html>) -->
+            <button type="button"
+                    id="theme-toggle"
+                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wider uppercase rounded-lg border-2 border-pine bg-mist text-pine hover:bg-sage hover:text-white hover:border-sage focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sage/50 dark:border-mist/30 dark:bg-white/10 dark:text-mist dark:hover:bg-sage dark:hover:border-sage transition-colors cursor-pointer">
+                <span id="theme-indicator" class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                <span id="theme-label">Mode Gelap</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN FORM CONTAINER -->
+    <main class="max-w-3xl mx-auto px-6 py-12 sm:py-16">
+
+        <div class="mb-8">
+            <span class="inline-block text-xs font-extrabold tracking-[0.2em] uppercase text-sage mb-2">
+                MATERI 06 · TAILWIND CSS LANJUTAN
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-pine dark:text-white">
+                Form <span class="text-sage italic">Pendaftaran.</span>
+            </h1>
+            <p class="mt-2 text-sm text-pine/75 dark:text-mist/75">
+                Lengkapi data diri dan pilih modul kelas yang ingin diikuti.
+            </p>
+        </div>
+
+        <!-- KARTU FORM -->
+        <form action="#" method="GET"
+              class="bg-white dark:bg-white/5 border-2 border-pine dark:border-mist/25 rounded-2xl p-6 sm:p-9 shadow-[6px_6px_0_#1E2E28] dark:shadow-[6px_6px_0_#4A826B] space-y-6">
+
+            <!-- 1. NAMA LENGKAP -->
+            <div>
+                <label for="nama" class="block text-sm font-bold text-pine dark:text-mist mb-2">
+                    Nama Lengkap
+                </label>
+                <input type="text"
+                       id="nama"
+                       name="nama"
+                       placeholder="Masukkan nama lengkap Anda"
+                       required
+                       class="w-full rounded-lg border-2 border-pine/30 bg-white px-4 py-3 text-sm text-pine placeholder:text-pine/40 hover:border-sage focus-visible:border-sage focus-visible:ring-3 focus-visible:ring-sage/30 dark:border-mist/25 dark:bg-pine dark:text-white dark:placeholder:text-mist/40 dark:hover:border-sage dark:focus-visible:border-sage transition-colors">
+            </div>
+
+            <!-- 2. EMAIL (DENGAN PESAN BANTUAN & STATE INVALID:) -->
+            <div>
+                <label for="email" class="block text-sm font-bold text-pine dark:text-mist mb-2">
+                    Alamat Email
+                </label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="nama@domain.com"
+                       aria-describedby="email-help"
+                       class="peer w-full rounded-lg border-2 border-pine/30 bg-white px-4 py-3 text-sm text-pine placeholder:text-pine/40 hover:border-sage focus-visible:border-sage focus-visible:ring-3 focus-visible:ring-sage/30 invalid:border-coral invalid:text-coral invalid:bg-coral/5 focus-visible:invalid:ring-coral/30 dark:border-mist/25 dark:bg-pine dark:text-white dark:placeholder:text-mist/40 dark:hover:border-sage dark:invalid:border-coral dark:invalid:text-coral dark:invalid:bg-coral/10 transition-colors">
+                <p id="email-help" class="mt-2 text-xs text-pine/70 dark:text-mist/70 peer-invalid:text-coral peer-invalid:font-semibold">
+                    Gunakan format email yang valid (contoh: <span class="font-mono">syahrul@unama.ac.id</span>). Input akan ditandai merah jika format salah.
+                </p>
+            </div>
+
+            <!-- 3. PILIHAN KELAS (DENGAN OPSI DISABLED UNTUK KELAS PENUH) -->
+            <div>
+                <label for="kelas" class="block text-sm font-bold text-pine dark:text-mist mb-2">
+                    Pilihan Kelas
+                </label>
+                <select id="kelas"
+                        name="kelas"
+                        required
+                        class="w-full rounded-lg border-2 border-pine/30 bg-white px-4 py-3 text-sm text-pine hover:border-sage focus-visible:border-sage focus-visible:ring-3 focus-visible:ring-sage/30 dark:border-mist/25 dark:bg-pine dark:text-white dark:hover:border-sage dark:focus-visible:border-sage transition-colors">
+                    <option value="" disabled selected>-- Pilih modul kelas --</option>
+                    <option value="html">HTML Dasar · 90 menit</option>
+                    <option value="css">CSS Dasar · 90 menit</option>
+                    <option value="tailwind">Tailwind CSS · 120 menit</option>
+                    <option value="javascript">JavaScript · 120 menit</option>
+                    <option value="dom">DOM Manipulation · 90 menit</option>
+                    <option value="react" disabled class="disabled:text-pine/40 disabled:bg-mist dark:disabled:text-mist/35 dark:disabled:bg-pine">
+                        Kelas React · 120 menit (Penuh)
+                    </option>
+                </select>
+                <p class="mt-2 text-xs text-pine/65 dark:text-mist/65">
+                    * Opsi <span class="font-semibold">Kelas React (Penuh)</span> dinonaktifkan karena kuota telah terpenuhi.
+                </p>
+            </div>
+
+            <!-- 4. CHECKBOX PERSETUJUAN -->
+            <div class="pt-1">
+                <label for="persetujuan"
+                       class="flex items-start gap-3 p-4 rounded-xl border border-pine/20 bg-mist/60 hover:border-sage dark:border-mist/20 dark:bg-white/5 dark:hover:border-sage transition-colors cursor-pointer">
+                    <input type="checkbox"
+                           id="persetujuan"
+                           name="persetujuan"
+                           required
+                           class="mt-0.5 h-4 w-4 rounded border-2 border-pine/40 text-sage focus-visible:ring-3 focus-visible:ring-sage/40 dark:border-mist/40 dark:bg-pine">
+                    <span class="text-xs sm:text-sm text-pine/85 dark:text-mist/85 leading-relaxed">
+                        Saya menyetujui <strong class="text-sage">syarat dan ketentuan</strong> pendaftaran kelas serta bersedia mengikuti jadwal yang telah ditentukan.
+                    </span>
+                </label>
+            </div>
+
+            <!-- TOMBOL SUBMIT -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-sage text-white text-xs font-bold tracking-wider uppercase border-2 border-pine rounded-lg shadow-[4px_4px_0_#1E2E28] hover:bg-pine hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sage/50 dark:border-mist/30 dark:shadow-[4px_4px_0_#F4F7F5] dark:hover:bg-white dark:hover:text-pine transition-all cursor-pointer">
+                    Kirim Pendaftaran <span>↗</span>
+                </button>
+
+                <span class="text-xs text-pine/60 dark:text-mist/60">
+                    Tekan <kbd class="px-1.5 py-0.5 text-[11px] font-mono border border-pine/30 dark:border-mist/30 rounded">Tab</kbd> untuk menguji fokus keyboard
+                </span>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- SCRIPT OPSIONAL UNTUK TOMBOL PENGALIH TEMA -->
+    <script>
+        const htmlEl = document.documentElement;
+        const toggleBtn = document.getElementById('theme-toggle');
+        const themeLabel = document.getElementById('theme-label');
+
+        function syncThemeLabel() {
+            const isDark = htmlEl.classList.contains('dark');
+            themeLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            syncThemeLabel();
+        });
+
+        syncThemeLabel();
+    </script>
+
+</body>
+</html>
