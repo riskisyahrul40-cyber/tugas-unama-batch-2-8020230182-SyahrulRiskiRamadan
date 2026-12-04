@@ -1,37 +1,52 @@
-# Materi 03 · CSS dasar
 
-**Proyek — Kartu profil mentor.** Buat kartu dengan foto, nama, keahlian, bio, label “Mentor”, dan dua tautan tindakan.
+# Materi 03 · CSS Dasar
 
-- Pakai stylesheet eksternal. Terapkan selector elemen, class, dan descendant, serta atur tipografi, warna, latar, dan radius.
-- Gunakan `display` block atau inline-block sesuai kebutuhan, padding, margin, border, dan `box-sizing: border-box`. Gunakan satuan `rem`, persen, dan piksel sesuai fungsi.
-- Gunakan Flexbox untuk kelompok tautan. Tempatkan label di pojok kartu dengan `position: relative` pada kartu dan `absolute` pada label. Batasi tinggi area bio dan gunakan `overflow: auto`.
+## Proyek: Kartu Profil Mentor
 
-**Uji.** Bio panjang bisa digulir, label tetap berada di pojok kartu, dan kartu tidak melampaui kontainer saat border atau padding ditambah.
+Pada materi ini dibuat sebuah halaman profil mentor menggunakan HTML dan CSS. Halaman menampilkan foto, nama, keahlian, deskripsi profil, label mentor, serta dua tombol tindakan.
 
-## File yang dibuat
+## Tujuan Pengerjaan
 
-index.html, style.css, assets/
+1. Menggunakan stylesheet eksternal untuk mengatur tampilan halaman.
+2. Menerapkan selector elemen, class, dan descendant.
+3. Mengatur tipografi, warna, latar belakang, border, radius, padding, dan margin.
+4. Menggunakan Flexbox untuk mengatur posisi tombol.
+5. Menggunakan position relative dan absolute untuk menempatkan label mentor.
+6. Menggunakan overflow agar teks bio yang panjang dapat digulir.
+7. Menerapkan box-sizing agar ukuran elemen tetap terkontrol.
 
-## Panduan pengerjaan
+## File yang Dibuat
 
-1. Buat struktur kartu dan tautkan stylesheet.
-2. Atur warna, ukuran, padding, border, radius dan box-sizing.
-3. Posisikan label dan susun tautan dengan Flexbox; isi bio panjang untuk pengujian overflow.
+- `index.html` — struktur halaman profil mentor.
+- `style.css` — pengaturan tampilan menggunakan CSS.
+- `assets/` — folder penyimpanan gambar profil.
 
-## Cara menjalankan
+## Cara Menjalankan
 
-Buka `index.html` di browser.
+1. Buka folder `materi-03`.
+2. Pastikan file `index.html` dan `style.css` tersedia.
+3. Pastikan gambar profil tersedia di dalam folder `assets`.
+4. Buka file `index.html` menggunakan browser.
+5. Periksa tampilan kartu profil mentor.
 
-Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
+## Skenario Testing
 
-## Skenario testing
+| No. | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Mengisi bio dengan beberapa paragraf | Area bio memiliki scroll ketika teks melebihi tinggi yang tersedia. | Isi bio menggunakan beberapa paragraf dan area bio menyediakan scroll karena menggunakan `overflow: auto`. |
+| 2 | Mengubah nilai padding dan border kartu | Ukuran kartu tetap terkontrol dan tidak keluar dari kontainer. | Kartu menggunakan `box-sizing: border-box` sehingga padding dan border diperhitungkan dalam ukuran elemen. |
+| 3 | Mengubah ukuran browser menjadi 375 px | Tampilan kartu menyesuaikan layar, label tetap berada di pojok kartu, dan tombol tetap terbaca. | CSS menyediakan media query untuk ukuran layar kecil sehingga susunan kartu berubah menjadi satu kolom. |
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Isi bio lima paragraf | area bio dapat digulir. | Isi setelah diuji |
-| 2 | Ubah padding dan border | kartu tetap di dalam kontainer. | Isi setelah diuji |
-| 3 | Perkecil browser ke 375 px | label tetap melekat pada pojok kartu dan tautan terbaca. | Isi setelah diuji |
+## Bukti Pengumpulan
 
-## Bukti pengumpulan
+Simpan screenshot hasil tampilan website dengan nama:
 
-Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+`bukti/tampilan.png`
+
+Screenshot harus menunjukkan hasil halaman profil mentor yang benar-benar dijalankan di browser.
+
+![Tampilan Kartu Profil Mentor](bukti/tampilan.png)
+
+## Kesimpulan
+
+Berdasarkan pengerjaan materi 03, halaman kartu profil mentor dibuat menggunakan HTML dan CSS eksternal. Beberapa konsep CSS yang diterapkan meliputi selector, Flexbox, position, overflow, box-sizing, serta responsive design. Dengan penerapan tersebut, halaman profil dapat menampilkan informasi mentor dengan susunan yang teratur dan menyesuaikan ukuran layar.

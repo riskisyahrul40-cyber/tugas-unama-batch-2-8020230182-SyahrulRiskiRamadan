@@ -35,6 +35,13 @@ Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
 | 4 | Putar dan jeda kedua media | kontrol berfungsi. | Isi setelah diuji |
 | 5 | Periksa tabel | tiga sesi muncul di bawah header yang benar. | Isi setelah diuji |
 
+No.	Pengujian	Hasil
+1	Mengisi email dengan format salah	Formulir menolak karena format email tidak sesuai.
+2	Tidak mencentang persetujuan	Formulir meminta pengguna mencentang persetujuan.
+3	Mengisi formulir dengan benar	Berhasil masuk ke halaman terima kasih.
+4	Memutar audio dan video	Audio dan video berhasil diputar.
+5	Melihat tabel jadwal	Tabel berhasil menampilkan jadwal workshop.
+
 ## Bukti pengumpulan
 
 Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.

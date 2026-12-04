@@ -1,39 +1,68 @@
-# Materi 05 · Tailwind CSS dasar
 
-**Proyek — Katalog kelas.** Buat hero dan enam kartu kelas, masing-masing berisi judul, deskripsi, durasi, dan tautan ke informasi pendaftaran.
+# Materi 05 · Tailwind CSS Dasar
 
-- Gunakan Tailwind CSS v4 dengan proses build seperti contoh `materi-5`. Tautkan CSS hasil build ke HTML.
-- Terapkan utility spacing, sizing, typography, background, border, radius, dan shadow. Susun metadata kartu dengan Flexbox dan daftar kelas dengan Grid.
-- Buat layout mobile-first dengan satu kolom sebagai default, dua pada `sm`, dan tiga pada `lg`.
+## Proyek: Katalog Kelas
 
-**Uji.** Enam kartu muncul pada ketiga lebar layar. Perubahan utility pada HTML tercermin setelah CSS dibangun ulang.
+Membuat halaman katalog kelas pengembangan web menggunakan Tailwind CSS v4. Website menampilkan hero section dan enam kartu kelas yang berisi judul, deskripsi, durasi, level, serta tautan informasi pendaftaran.
 
-## File yang dibuat
+## Teknologi dan konsep yang digunakan
 
-package.json, package-lock.json, src/index.html, src/input.css, assets jika dipakai
+- Tailwind CSS v4.
+- Utility spacing dan sizing.
+- Typography dan background.
+- Border, radius, dan shadow.
+- Flexbox untuk metadata kartu.
+- CSS Grid untuk katalog kelas.
+- Responsive design dengan pendekatan mobile-first.
+- Breakpoint sm dan lg.
+- Custom theme menggunakan @theme.
+- Build CSS menggunakan Tailwind CLI.
 
-## Panduan pengerjaan
+## Struktur folder
 
-1. Gunakan setup Tailwind v4 dari materi-5 dan hubungkan output.css ke HTML.
-2. Buat hero serta enam kartu dengan utility spacing, typography, warna dan sizing.
-3. Susun metadata kartu dengan Flexbox dan katalog dengan Grid responsif.
+```text
+materi-05/
+├── README.md
+├── package.json
+├── package-lock.json
+├── contoh-output.md
+├── src/
+│   ├── index.html
+│   ├── input.css
+│   └── output.css
+└── bukti/
+    ├── README.md
+    ├── tampilan.png
+    ├── tampilan-beranda.png
+    └── tampilan-pendaftaran.png
+```
 
 ## Cara menjalankan
 
-Dari folder tugas, jalankan `npm ci` lalu `npm start`. Biarkan watcher aktif dan buka `src/index.html` setelah `src/output.css` terbentuk.
-
-Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
+1. Buka terminal pada folder materi-05.
+2. Jalankan perintah npm ci.
+3. Jalankan npm start untuk mengaktifkan Tailwind watcher.
+4. Buka src/index.html menggunakan browser.
+5. Untuk build CSS akhir, jalankan npm run build.
 
 ## Skenario testing
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | 375 px | 1 kolom. | Isi setelah diuji |
-| 2 | 768 px | 2 kolom. | Isi setelah diuji |
-| 3 | 1280 px | 3 kolom. | Isi setelah diuji |
-| 4 | Ubah utility latar lalu simpan | gaya berubah setelah build mendeteksi perubahan. | Isi setelah diuji |
-| 5 | Klik tautan pendaftaran | bagian tujuan tampil. | Isi setelah diuji |
+| No. | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Buka pada ukuran 375 px | Enam kartu tampil dalam 1 kolom | Berhasil, sesuai hasil pengujian |
+| 2 | Buka pada ukuran 768 px | Enam kartu tampil dalam 2 kolom | Berhasil, sesuai hasil pengujian |
+| 3 | Buka pada ukuran 1280 px | Enam kartu tampil dalam 3 kolom | Berhasil, sesuai hasil pengujian |
+| 4 | Ubah utility warna latar dan simpan | CSS diperbarui oleh watcher | Berhasil, sesuai hasil pengujian |
+| 5 | Klik tombol Daftar Kelas | Halaman menuju bagian pendaftaran | Berhasil, sesuai hasil pengujian |
 
 ## Bukti pengumpulan
 
-Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+Bukti pengerjaan terdapat di folder bukti.
+
+- [Screenshot utama katalog](bukti/tampilan.png)
+- [Screenshot beranda](bukti/tampilan-beranda.png)
+- [Screenshot pendaftaran](bukti/tampilan-pendaftaran.png)
+
+## Kesimpulan
+
+Website Katalog Kelas berhasil dibuat menggunakan Tailwind CSS v4 dengan menerapkan utility-first, Flexbox, CSS Grid, dan responsive design. Halaman menampilkan enam kartu kelas dan bagian informasi pendaftaran.

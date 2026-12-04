@@ -1,10 +1,10 @@
 # Template Pengumpulan Praktik UNAMA Batch 2
 
-Nama: [isi nama]
+Nama: Syahrul Riski Ramadan
 
-NIM: [isi NIM]
+NIM: 802002230182
 
-Kelas: [isi kelas]
+Kelas: Graha Karya TDA Full Stack Bacth 2
 
 Buka README di folder materi, kerjakan source sesuai brief, lalu bandingkan hasil dengan contoh output. Folder bukti diisi setelah menjalankan pengujian.
 

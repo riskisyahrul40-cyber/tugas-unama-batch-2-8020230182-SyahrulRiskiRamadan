@@ -1,41 +1,84 @@
-# Materi 13 · React hooks dan rendering
 
-**Proyek — Panel pengelola tugas belajar.** Buat daftar tugas yang bisa ditambah, dicari, dan ditandai selesai.
+# Materi 13 · React Hooks dan Rendering
 
-- Gunakan conditional rendering untuk membedakan daftar kosong, hasil pencarian kosong, dan daftar berisi item. Gunakan `useRef` untuk mengembalikan fokus ke input judul setelah tugas ditambahkan.
-- Gunakan `useMemo` untuk menghitung hasil filter. Gunakan `useCallback` untuk handler perubahan status yang diteruskan ke komponen baris yang dibungkus `memo`. Pastikan handler memakai data terbaru.
-- Buat fitur “Tambah 3 contoh” yang memanggil updater state tiga kali dalam satu event. Gunakan bentuk updater fungsional agar ketiganya masuk dengan ID berbeda dan tugas lama tetap ada.
+**Proyek — Panel Pengelola Tugas Belajar**
 
-**Uji.** Satu klik “Tambah 3 contoh” menghasilkan tepat tiga tugas baru. Pencarian cocok tanpa membedakan huruf besar dan kecil. Menandai satu tugas selesai hanya mengubah status tugas tersebut, dan fokus kembali ke input setelah penambahan manual.
+Aplikasi ini dibuat menggunakan React untuk mengelola daftar tugas belajar. Pengguna dapat menambahkan tugas, mencari tugas, menandai tugas selesai, dan menambahkan tiga contoh tugas sekaligus.
 
-## File yang dibuat
+## Fitur
+- Menambahkan tugas belajar.
+- Mencari tugas berdasarkan judul.
+- Menandai tugas sebagai selesai atau aktif kembali.
+- Menampilkan kondisi daftar kosong.
+- Menampilkan pesan jika hasil pencarian tidak ditemukan.
+- Menambahkan tiga contoh tugas sekaligus.
+- Mengembalikan fokus ke input setelah tugas ditambahkan.
 
-package.json, package-lock.json, index.html, src/App.jsx, src/components/
+## Konsep React yang Digunakan
+- `useState` untuk mengelola state.
+- `useRef` untuk mengatur fokus input.
+- `useMemo` untuk menghitung hasil pencarian.
+- `useCallback` untuk membuat handler yang stabil.
+- `React.memo` untuk mengoptimalkan rendering komponen.
+- Conditional rendering untuk menampilkan kondisi daftar.
+- Functional updater untuk memperbarui state berdasarkan data sebelumnya.
 
-## Panduan pengerjaan
+## Struktur Folder
 
-1. Buat state daftar dan input pencarian.
-2. Gunakan tiga tampilan bersyarat, lalu memo-kan hasil pencarian.
-3. Hubungkan useRef ke input dan gunakan callback stabil untuk tombol status pada baris memo.
-4. Panggil updater fungsional tiga kali dan buat ID berbeda sebelum meneruskannya ke updater.
+```text
+materi-13/
+├── index.html
+├── package.json
+├── package-lock.json
+├── contoh-output.md
+├── README.md
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── index.css
+│   └── components/
+│       ├── TaskForm.jsx
+│       ├── SearchBar.jsx
+│       └── TaskItem.jsx
+└── bukti/
+    ├── README.md
+    └── tampilan.png
+```
 
-## Cara menjalankan
+## Cara Menjalankan
 
-Dari folder tugas, jalankan `npm ci` lalu `npm run dev`. Buka alamat lokal yang dicetak Vite.
+Buka terminal pada folder `materi-13`, lalu jalankan:
 
-Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
+```bash
+npm ci
+npm run dev
+```
 
-## Skenario testing
+Buka alamat lokal yang ditampilkan oleh Vite pada browser.
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Daftar baru | pesan belum ada tugas. | Isi setelah diuji |
-| 2 | Tambah satu tugas | input kembali fokus. | Isi setelah diuji |
-| 3 | Klik Tambah 3 contoh | jumlah menjadi 4 dan tugas pertama tetap ada. | Isi setelah diuji |
-| 4 | Cari DOM dan dom | hasil sama. | Isi setelah diuji |
-| 5 | Cari teks yang tidak cocok | pesan hasil tidak ditemukan. | Isi setelah diuji |
-| 6 | Tandai satu tugas | hanya status baris itu berubah. | Isi setelah diuji |
+Untuk memeriksa hasil build, jalankan:
 
-## Bukti pengumpulan
+```bash
+npm run build
+```
 
-Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+## Skenario Pengujian
+
+| No. | Langkah | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Membuka aplikasi | Pesan belum ada tugas tampil | Berhasil: pesan daftar kosong tampil saat halaman pertama dibuka |
+| 2 | Menambahkan satu tugas | Input kembali fokus | Berhasil: tugas masuk dan fokus kembali ke input |
+| 3 | Klik Tambah 3 contoh | Tiga tugas baru ditambahkan dan tugas lama tetap ada | Berhasil: tiga tugas contoh ditambahkan dengan ID berbeda |
+| 4 | Mencari DOM dan dom | Hasil pencarian sama | Berhasil: pencarian tidak membedakan huruf besar dan kecil |
+| 5 | Mencari teks yang tidak cocok | Pesan tidak ada tugas yang cocok tampil | Berhasil: pesan hasil pencarian kosong tampil |
+| 6 | Menandai satu tugas selesai | Hanya tugas yang dipilih berubah | Berhasil: hanya status tugas yang dipilih berubah |
+
+## Bukti Pengerjaan
+
+Screenshot aplikasi dapat dilihat pada:
+
+[bukti/tampilan.png](bukti/tampilan.png)
+
+## Kesimpulan
+
+Aplikasi Panel Pengelola Tugas Belajar menerapkan React Hooks dan teknik optimasi rendering melalui useMemo, useCallback, dan React.memo. Aplikasi juga menerapkan conditional rendering, useRef, serta functional updater untuk mengelola daftar tugas.

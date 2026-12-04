@@ -6,12 +6,12 @@
 
     <title>Syahrul Riski Ramadan | Portfolio</title>
 
-    <!-- FIX: Google Font -->
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- FIX: Font Awesome -->
+    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -268,7 +268,7 @@
             margin-bottom: 15px;
         }
 
-        /* FIX: Styling tambahan untuk <strong> dan <em> agar tetap sesuai tema */
+        /* Styling untuk <strong> dan <em> */
         .about-text strong {
             color: #28d7c5;
             font-weight: 700;
@@ -312,7 +312,7 @@
            SKILLS
         ========================= */
 
-        /* FIX: skills-container sekarang <ul>, reset default */
+        /* skills-container menggunakan <ul> */
         .skills-container {
             list-style: none;
             padding: 0;
@@ -353,7 +353,7 @@
             border-radius: 20px;
         }
 
-        /* FIX: Target Belajar pakai <ol> */
+        /* Target Belajar menggunakan <ol> */
         .target-list {
             max-width: 750px;
             margin: 40px auto 0;
@@ -611,7 +611,7 @@
            CONTACT
         ========================= */
 
-        /* FIX: id diubah dari #contact → #kontak sesuai syarat */
+        /* id="kontak" sesuai syarat tautan internal */
         #kontak {
             background: #0b1727;
         }
@@ -797,7 +797,6 @@
                 <li><a href="#projects">Proyek</a></li>
                 <li><a href="#education">Pendidikan</a></li>
                 <li><a href="#media">Favorit</a></li>
-                <!-- FIX: #contact → #kontak -->
                 <li><a href="#kontak">Kontak</a></li>
             </ul>
 
@@ -839,14 +838,13 @@
                         Lihat Proyek
                     </a>
 
-                    <!-- FIX: tautan internal ke #kontak -->
                     <a href="#kontak" class="btn btn-outline">
                         <i class="fas fa-envelope"></i>
                         Hubungi Saya
                     </a>
 
-                    <!-- FIX: tautan eksternal (portofolio GitHub) -->
-                    <a href="https://github.com/syahrulriski" target="_blank"
+                    <!-- Tautan eksternal ke GitHub -->
+                    <a href="https://github.com/riskisyahrul40-cyber" target="_blank"
                        rel="noopener noreferrer" class="btn btn-outline">
                         <i class="fab fa-github"></i>
                         GitHub
@@ -856,7 +854,7 @@
 
             <div class="hero-image">
                 <div class="photo-box">
-                    <!-- FIX: path relatif, bukan D:\... -->
+                    <!-- PERBAIKAN: Nama file disesuaikan dengan fotoriski.jpeg -->
                     <img src="assets/fotoriski.jpeg"
                          alt="Foto profil Syahrul Riski Ramadan">
                 </div>
@@ -883,7 +881,7 @@
                         <span>senang membuat proyek</span>
                     </h3>
 
-                    <!-- FIX: ditambahkan <strong> dan <em> sesuai syarat -->
+                    <!-- Paragraf dengan <strong> dan <em> -->
                     <p>
                         Saya adalah mahasiswa Program Studi
                         <strong>Teknik Informatika</strong> yang memiliki
@@ -954,7 +952,7 @@
                 <p>Teknologi yang sedang saya pelajari dan gunakan</p>
             </div>
 
-            <!-- FIX: skills-container sekarang <ul><li> sesuai syarat -->
+            <!-- Daftar Keterampilan menggunakan <ul> -->
             <ul class="skills-container">
                 <li class="skill">
                     <div class="skill-header">
@@ -1017,7 +1015,7 @@
                 </li>
             </ul>
 
-            <!-- FIX: Target Belajar pakai <ol> sesuai syarat -->
+            <!-- Target Belajar menggunakan <ol> -->
             <ol class="target-list">
                 <li>
                     Menguasai <strong>React.js</strong> untuk membangun
@@ -1286,7 +1284,6 @@
                         Video pilihan saya yang dapat diputar langsung
                         menggunakan tombol kontrol di bawah video.
                     </p>
-                    <!-- FIX: path relatif -->
                     <video controls preload="metadata">
                         <source src="media/video-favorit.mp4" type="video/mp4">
                         Browser Anda tidak mendukung pemutar video HTML5.
@@ -1306,7 +1303,6 @@
                         <div class="audio-cover">
                             <i class="fas fa-headphones"></i>
                         </div>
-                        <!-- FIX: pakai file .mp3, bukan .mp4 -->
                         <audio controls preload="metadata">
                             <source src="media/audio-favorit.mp3" type="audio/mpeg">
                             Browser Anda tidak mendukung pemutar audio HTML5.
@@ -1323,7 +1319,6 @@
          KONTAK
     ========================== -->
 
-    <!-- FIX: id="kontak" sesuai syarat tautan internal #kontak -->
     <section id="kontak">
         <div class="container">
             <div class="section-title">
@@ -1352,14 +1347,12 @@
                 </div>
 
                 <div class="contact-buttons">
-                    <!-- FIX: mailto disesuaikan dengan email asli -->
                     <a href="mailto:riskisyahrul40@gmail.com" class="btn btn-primary">
                         <i class="fas fa-paper-plane"></i>
                         Kirim Email
                     </a>
 
-                    <!-- FIX: tautan eksternal tambahan -->
-                    <a href="https://github.com/syahrulriski" target="_blank"
+                    <a href="https://github.com/riskisyahrul40-cyber" target="_blank"
                        rel="noopener noreferrer" class="btn btn-outline">
                         <i class="fab fa-github"></i>
                         GitHub

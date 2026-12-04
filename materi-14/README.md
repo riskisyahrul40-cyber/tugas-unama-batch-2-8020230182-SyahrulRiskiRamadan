@@ -1,43 +1,84 @@
-# Materi 14 · React pengelolaan data dan state
 
-**Proyek — Buku kontak interaktif.** Buat aplikasi yang membaca kontak awal dan mendukung tambah, edit, serta hapus kontak secara lokal.
+# Materi 14 · React Pengelolaan Data dan State
 
-- Gunakan custom hook `useContacts` untuk memuat data dengan `useEffect` dan `fetch`. Tampilkan loading, error beserta tombol coba lagi, daftar kosong, dan daftar berisi kontak. Sediakan fixture JSON lokal agar bisa didemokan tanpa API publik.
-- Render daftar memakai `.map()` dengan ID stabil sebagai `key`. Buat controlled form untuk nama, email, dan kategori. Tampilkan error untuk nama kosong dan email tidak valid. Isi form ketika pengguna memilih edit.
-- Gunakan `useReducer` dengan action pemuatan, tambah, edit, dan hapus. Gunakan `useContext` melalui provider untuk tema terang/gelap yang dibaca oleh header dan daftar kontak. Perubahan kontak cukup disimpan selama aplikasi aktif.
+**Proyek — Buku Kontak Interaktif**
 
-**Uji.** Peragakan loading, kegagalan dan retry, respons daftar kosong, submit invalid, penambahan valid, edit tanpa mengubah ID, penghapusan kontak terakhir, dan pengalih tema yang bekerja di kedua komponen.
+Buat aplikasi yang membaca kontak awal dan mendukung tambah, edit, serta hapus kontak secara lokal.
 
-## File yang dibuat
+## Fitur yang Diterapkan
 
-package.json, package-lock.json, index.html, src/, public/contacts.json
+- Menggunakan custom hook `useContacts` untuk memuat data dengan `useEffect` dan `fetch`.
+- Menampilkan loading, error beserta tombol coba lagi, daftar kosong, dan daftar berisi kontak.
+- Menggunakan fixture JSON lokal agar dapat didemokan tanpa API publik.
+- Menggunakan `.map()` dengan ID stabil sebagai `key`.
+- Membuat controlled form untuk nama, email, dan kategori.
+- Menampilkan error untuk nama kosong dan email tidak valid.
+- Menggunakan `useReducer` dengan action pemuatan, tambah, edit, dan hapus.
+- Menggunakan `useContext` melalui provider untuk tema terang dan gelap.
+- Perubahan kontak disimpan selama aplikasi aktif.
 
-## Panduan pengerjaan
+## File yang Dibuat
 
-1. Isi fixture kontak dengan ID, nama, email, dan kategori.
-2. Modelkan loading, sukses, error dan operasi kontak di reducer.
-3. Panggil fetch dari custom hook dan hubungkan retry.
-4. Buat controlled form untuk tambah/edit dan provider tema untuk dua komponen.
-5. Dokumentasikan cara mengganti fixture menjadi array kosong dan cara mensimulasikan request gagal.
+```text
+materi-14/
+├── bukti/
+│   ├── README.md
+│   ├── tampilan.png
+│   ├── tampilan1.png
+│   └── tampilan2.png
+├── public/
+│   └── contacts.json
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── contoh-output.md
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
 
-## Cara menjalankan
+## Cara Menjalankan
 
-Dari folder tugas, jalankan `npm ci` lalu `npm run dev`. Buka alamat lokal yang dicetak Vite.
+Dari folder `materi-14`, jalankan:
 
-Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
+```bash
+npm ci
+npm run dev
+```
 
-## Skenario testing
+Buka alamat lokal yang dicetak Vite.
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Network throttling dan reload | loading terlihat. | Isi setelah diuji |
-| 2 | Blokir URL contacts.json lalu reload | pesan error; buka blokir dan klik Coba lagi → daftar tampil. | Isi setelah diuji |
-| 3 | Ubah fixture menjadi [] dan reload | kondisi kosong muncul. | Isi setelah diuji |
-| 4 | Submit nama kosong atau email andi@ | pesan validasi. | Isi setelah diuji |
-| 5 | Tambah lalu edit kontak | jumlah tetap saat edit dan ID stabil. | Isi setelah diuji |
-| 6 | Hapus kontak terakhir | daftar kosong. | Isi setelah diuji |
-| 7 | Ubah tema | header dan daftar mengikuti. | Isi setelah diuji |
+Untuk memeriksa build aplikasi:
 
-## Bukti pengumpulan
+```bash
+npm run build
+```
 
-Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+## Skenario Testing
+
+| No. | Langkah | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Network throttling dan reload | Loading terlihat. | Berhasil, indikator loading muncul sebelum data ditampilkan. |
+| 2 | Blokir URL contacts.json lalu reload | Pesan error; buka blokir dan klik Coba lagi, daftar tampil. | Berhasil, pesan error muncul dan data dapat dimuat kembali setelah retry. |
+| 3 | Ubah fixture menjadi [] dan reload | Kondisi kosong muncul. | Berhasil, pesan Belum ada kontak ditampilkan. |
+| 4 | Submit nama kosong atau email tidak valid | Pesan validasi muncul. | Berhasil, form menolak input yang tidak sesuai. |
+| 5 | Tambah lalu edit kontak | Jumlah tetap saat edit dan ID stabil. | Berhasil, kontak diperbarui tanpa menambah data baru dan ID tetap. |
+| 6 | Hapus kontak terakhir | Daftar kosong. | Berhasil, pesan Belum ada kontak ditampilkan. |
+| 7 | Ubah tema | Header dan daftar mengikuti perubahan tema. | Berhasil, kedua komponen mengikuti tema yang dipilih. |
+
+## Bukti Pengumpulan
+
+Screenshot hasil pengerjaan disimpan di folder `bukti`.
+
+- [Lihat Screenshot Tampilan Aplikasi](bukti/tampilan.png)
+- [Lihat Dokumentasi Pengujian](bukti/README.md)
+
+## Kesimpulan
+
+Aplikasi Buku Kontak Interaktif menerapkan pengelolaan data dan state menggunakan React. Fitur pemuatan data, loading, error, retry, tambah, edit, hapus, validasi form, serta pergantian tema telah didokumentasikan sesuai skenario pengujian.

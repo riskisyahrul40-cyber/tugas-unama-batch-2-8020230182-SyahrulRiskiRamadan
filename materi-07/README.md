@@ -1,40 +1,66 @@
-# Materi 07 · JavaScript dasar
 
-**Proyek — Kasir kantin.** Buat program yang dijalankan dengan `node kasir.js` menggunakan data transaksi dummy.
+# Materi 07 · JavaScript Dasar
 
-- Simpan minimal lima produk sebagai array object. Gunakan konstanta untuk katalog dan variabel untuk nilai yang berubah. Contoh keranjang berisi roti Rp20.000 dengan kuantitas string `"2"` dan susu Rp15.000 dengan kuantitas `"1"`.
-- Konversi kuantitas ke angka. Tolak input kosong, nonangka, pecahan, nol, dan negatif. Gunakan percabangan dan operator logika untuk memberi diskon 10% jika pembeli anggota dan subtotal minimal Rp50.000.
-- Gunakan `push` dan `splice` untuk menambah atau menghapus item, `map` untuk menghitung total tiap baris, `filter` untuk menampilkan produk yang tersedia, `reduce` untuk subtotal, serta loop untuk mencetak struk.
-- Cetak item, kuantitas, subtotal, diskon, dan total akhir.
+## Proyek: Program Kasir Kantin
 
-**Uji.** Dengan data contoh, subtotal Rp55.000. Anggota membayar Rp49.500 dan nonanggota Rp55.000. Setelah susu dihapus, subtotal dan total menjadi Rp40.000.
+Membuat program kasir kantin menggunakan JavaScript dan Node.js. Program digunakan untuk menghitung transaksi pembelian, memberikan diskon anggota, mengelola keranjang belanja, serta melakukan validasi kuantitas produk.
 
-## File yang dibuat
+## Teknologi dan konsep yang digunakan
 
-kasir.js
+- JavaScript dasar.
+- Node.js.
+- Array dan Object.
+- Const dan let.
+- Function.
+- Percabangan if.
+- Operator logika.
+- Konversi tipe data Number().
+- Validasi input.
+- Array push() dan splice().
+- Array map(), filter(), dan reduce().
+- Loop for...of.
+- Perhitungan subtotal, diskon, dan total pembayaran.
 
-## Panduan pengerjaan
+## Struktur folder
 
-1. Definisikan katalog dan keranjang contoh.
-2. Validasi kuantitas sebelum menghitung total per baris.
-3. Hitung subtotal dengan reduce, terapkan aturan anggota, lalu cetak struk.
-4. Ubah data dummy untuk menjalankan skenario di bawah.
+```text
+materi-07/
+├── README.md
+├── kasir.js
+├── contoh-output.txt
+└── bukti/
+    ├── README.md
+    ├── output.txt
+    └── tampilan.png
+```
 
 ## Cara menjalankan
 
-Jalankan `node kasir.js`.
+1. Pastikan Node.js sudah terpasang.
+2. Buka terminal pada folder materi-07.
+3. Jalankan perintah:
 
-Lihat [contoh output](contoh-output.txt) untuk membandingkan hasil.
+node kasir.js
+
+4. Perhatikan hasil katalog produk dan struk transaksi.
+5. Bandingkan hasil dengan file contoh-output.txt.
 
 ## Skenario testing
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Anggota, roti 2 dan susu 1 | subtotal 55000 dan total 49500. | Isi setelah diuji |
-| 2 | Nonanggota dengan keranjang sama | total 55000. | Isi setelah diuji |
-| 3 | Hapus susu | total 40000 tanpa diskon. | Isi setelah diuji |
-| 4 | Coba kosong, abc, 0, -1 dan 1.5 | semua ditolak sebelum dihitung. | Isi setelah diuji |
+| No. | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Anggota membeli roti 2 dan susu 1 | Subtotal Rp55.000, diskon Rp5.500, total Rp49.500 | Berhasil, total Rp49.500 |
+| 2 | Nonanggota membeli roti 2 dan susu 1 | Total Rp55.000 tanpa diskon | Berhasil, total Rp55.000 |
+| 3 | Hapus produk susu | Subtotal dan total Rp40.000 | Berhasil, total Rp40.000 |
+| 4 | Masukkan kuantitas kosong, abc, 0, -1, dan 1.5 | Semua input ditolak | Berhasil, seluruh input ditolak |
 
 ## Bukti pengumpulan
 
-Simpan bukti aktual di `bukti/output.txt`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+Bukti aktual program tersedia di folder bukti.
+
+- [Lihat hasil output program](bukti/output.txt)
+- [Lihat screenshot pengerjaan](bukti/tampilan.png)
+
+## Kesimpulan
+
+Program Kasir Kantin berhasil dibuat menggunakan JavaScript dan Node.js. Program dapat mengelola produk, menghitung transaksi, memberikan diskon anggota sebesar 10% jika subtotal minimal Rp50.000, menghapus produk, serta menolak input kuantitas yang tidak valid.

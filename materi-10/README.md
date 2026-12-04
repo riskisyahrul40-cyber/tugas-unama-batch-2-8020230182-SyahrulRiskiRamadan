@@ -1,3 +1,4 @@
+
 # Materi 10 · JavaScript asynchronous
 
 **Proyek — Pencarian pengguna.** Buat program Node.js yang membaca ID dari argumen, misalnya `node pengguna.js 1`, lalu menampilkan nama dan email.
@@ -29,10 +30,10 @@ Lihat [contoh output](contoh-output.txt) untuk membandingkan hasil.
 
 | No. | Langkah | Hasil yang diharapkan | Hasil aktual |
 | --- | --- | --- | --- |
-| 1 | node pengguna.js 1 | nama dan email. | Isi setelah diuji |
-| 2 | node pengguna.js 9999 | 404 dan pesan pengguna tidak ditemukan. | Isi setelah diuji |
-| 3 | node pengguna.js abc | input ditolak sebelum fetch. | Isi setelah diuji |
-| 4 | Jalankan mode gagal mock atau putus jaringan | pesan gangguan dan pesan selesai. | Isi setelah diuji |
+| 1 | node pengguna.js 1 | nama dan email. | Berhasil menampilkan nama Andi Pratama dan email andi@example.com. |
+| 2 | node pengguna.js 9999 | 404 dan pesan pengguna tidak ditemukan. | Berhasil menampilkan pesan Pengguna tidak ditemukan dan Pencarian selesai. |
+| 3 | node pengguna.js abc | input ditolak sebelum fetch. | Berhasil menolak input abc sebelum request dijalankan. |
+| 4 | Jalankan mode gagal mock atau putus jaringan | pesan gangguan dan pesan selesai. | Berhasil menampilkan pesan Gangguan request dan Pencarian selesai. |
 
 ## Bukti pengumpulan
 

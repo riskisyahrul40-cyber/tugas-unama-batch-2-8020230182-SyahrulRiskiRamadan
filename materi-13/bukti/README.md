@@ -1,20 +1,19 @@
-# Bukti pengerjaan
 
-Simpan bukti aktual peserta sebagai `tampilan.png` di folder ini.
+# Bukti Pengerjaan Materi 13
 
-## Skenario testing
+Screenshot hasil pengerjaan disimpan dengan nama `tampilan.png`.
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Daftar baru | pesan belum ada tugas. | Berhasil: Saat halaman pertama kali dimuat, tampil kotak pesan daftar kosong (`Belum ada tugas belajar...`). |
-| 2 | Tambah satu tugas | input kembali fokus. | Berhasil: Tugas baru masuk ke daftar dan kursor otomatis kembali fokus ke input judul melalui `useRef`. |
-| 3 | Klik Tambah 3 contoh | jumlah menjadi 4 dan tugas pertama tetap ada. | Berhasil: Pemanggilan updater fungsional tiga kali menambahkan tepat 3 contoh tugas baru dengan ID unik tanpa menimpa tugas pertama (total 4 tugas). |
-| 4 | Cari DOM dan dom | hasil sama. | Berhasil: Pencarian dengan `useMemo` bersifat case-insensitive sehingga kata kunci `DOM` dan `dom` sama-sama menampilkan `Latihan DOM` (`Filter menampilkan 1 hasil.`). |
-| 5 | Cari teks yang tidak cocok | pesan hasil tidak ditemukan. | Berhasil: Ketika kata kunci tidak cocok, tampil pesan `Tidak ada tugas yang cocok.`. |
-| 6 | Tandai satu tugas | hanya status baris itu berubah. | Berhasil: Klik tombol `Selesai` mengubah status baris terkait saja melalui callback stabil `useCallback` dan baris teroptimasi `React.memo`. |
+## Skenario Pengujian
 
-### Materi 13 · React Hooks dan Rendering (Pengelola Tugas Belajar)
+| No. | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Membuka aplikasi | Pesan daftar kosong tampil | Berhasil |
+| 2 | Menambahkan satu tugas | Tugas masuk dan input kembali fokus | Berhasil |
+| 3 | Klik Tambah 3 contoh | Tiga tugas baru ditambahkan tanpa menghapus tugas lama | Berhasil |
+| 4 | Mencari DOM dan dom | Hasil pencarian sama | Berhasil |
+| 5 | Mencari teks yang tidak cocok | Pesan tidak ada tugas yang cocok tampil | Berhasil |
+| 6 | Menandai satu tugas selesai | Hanya tugas yang dipilih berubah | Berhasil |
 
-- **Hasil Uji 1 (Conditional Rendering, `useRef`, & Functional Updater):** Aplikasi menampilkan 3 kondisi tampilan secara dinamis (daftar kosong, filter kosong, daftar berisi item), mengembalikan fokus ke input via `useRef`, serta menambah 3 contoh tugas sekaligus menggunakan 3 pemanggilan functional updater dengan ID unik.
-- **Hasil Uji 2 (Filter `useMemo` & Optimasi `useCallback` + `React.memo`):** Pencarian bekerja secara case-insensitive (`DOM` dan `dom` menghasilkan output identik) dan perubahan status selesai hanya memperbarui baris tugas yang diklik.
-- **Bukti Tampilan:** [Lihat Tampilan Pengelola Tugas (`bukti/tampilan.png`)](materi-13/bukti/tampilan.png)
+## Screenshot
+
+[Lihat Screenshot Tampilan Aplikasi](tampilan.png)

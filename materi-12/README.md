@@ -1,40 +1,69 @@
-# Materi 12 · React dasar dan lifecycle
 
-**Proyek — Panel sesi belajar.** Buat aplikasi React dengan Vite dan JSX. Tampilkan profil mentor serta penghitung waktu sesi.
+# Materi 12 · React Dasar dan Lifecycle
 
-- Buat satu class component sederhana untuk salam dan gunakan function component untuk `MentorCard`, `CustomButton`, dan `SessionTimer`. Kirim data mentor melalui props dan tampilkan minimal dua kartu dengan data berbeda.
-- Gunakan `className` dan prop `style` untuk variasi kartu. Teruskan atribut seperti `disabled` dari `CustomButton` dengan rest props.
-- Gunakan `useState` untuk detik dan status timer. Buat tombol mulai, jeda, reset, serta tampilkan/sembunyikan timer. Gunakan `useEffect` untuk menjalankan interval saat aktif dan membersihkannya saat dijeda atau komponen dilepas.
+**Proyek — Panel Sesi Belajar**
 
-**Uji.** Timer bertambah satu per detik. Menekan mulai berulang tidak mempercepat timer. Jeda menahan angka, reset mengembalikan ke nol dalam keadaan berhenti, dan timer yang ditampilkan kembali dimulai dari nol.
+Aplikasi React menggunakan Vite dan JSX untuk menampilkan profil mentor serta penghitung waktu sesi belajar.
 
-## File yang dibuat
+## Fitur
+- Menampilkan salam menggunakan class component.
+- Menampilkan dua kartu mentor menggunakan function component.
+- Mengirimkan data mentor melalui props.
+- Menggunakan className dan style untuk variasi tampilan kartu.
+- Meneruskan atribut tombol menggunakan rest props.
+- Menggunakan useState untuk mengatur waktu dan status timer.
+- Menggunakan useEffect untuk menjalankan dan membersihkan interval.
+- Menyediakan tombol Mulai, Jeda, Reset, dan Sembunyikan/Tampilkan.
 
-package.json, package-lock.json, index.html, src/App.jsx, src/components/
+## Struktur Folder
 
-## Panduan pengerjaan
+```text
+materi-12/
+├── index.html
+├── package.json
+├── package-lock.json
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── index.css
+│   └── components/
+│       ├── Greeting.jsx
+│       ├── MentorCard.jsx
+│       ├── CustomButton.jsx
+│       └── SessionTimer.jsx
+├── bukti/
+│   ├── README.md
+│   └── tampilan.png
+└── README.md
+```
 
-1. Buat project Vite React JSX dan pecah UI ke komponen.
-2. Isi kartu berdasarkan props dan teruskan atribut tombol.
-3. Kelola status timer dan detik; pasang interval di effect dengan cleanup.
-4. Pisahkan tombol tampil/sembunyi di komponen induk.
+## Cara Menjalankan
 
-## Cara menjalankan
+Buka terminal pada folder `materi-12`, kemudian jalankan:
 
-Dari folder tugas, jalankan `npm ci` lalu `npm run dev`. Buka alamat lokal yang dicetak Vite.
+```bash
+npm ci
+npm run dev
+```
 
-Lihat [contoh output](contoh-output.md) untuk membandingkan hasil.
+Buka alamat lokal yang ditampilkan oleh Vite di browser.
 
-## Skenario testing
+## Skenario Pengujian
 
-| No. | Langkah | Hasil yang diharapkan | Hasil aktual |
-| --- | --- | --- | --- |
-| 1 | Muat halaman | dua kartu dengan data berbeda dan 0 detik. | Isi setelah diuji |
-| 2 | Klik Mulai dua kali | laju tetap sekitar satu detik per detik. | Isi setelah diuji |
-| 3 | Klik Jeda lalu tunggu | angka tetap. | Isi setelah diuji |
-| 4 | Klik Reset | 0 dan berhenti. | Isi setelah diuji |
-| 5 | Sembunyikan saat aktif, lalu tampilkan | 0 dan berhenti. | Isi setelah diuji |
+| No. | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Membuka halaman aplikasi | Dua kartu mentor tampil dan timer menunjukkan 00:00 | Isi setelah diuji |
+| 2 | Menekan tombol Mulai | Timer bertambah setiap satu detik | Isi setelah diuji |
+| 3 | Menekan tombol Jeda | Timer berhenti bertambah | Isi setelah diuji |
+| 4 | Menekan tombol Reset | Timer kembali ke 00:00 dan berhenti | Isi setelah diuji |
+| 5 | Menyembunyikan lalu menampilkan timer | Timer kembali ke 00:00 dan berhenti | Isi setelah diuji |
 
-## Bukti pengumpulan
+## Bukti Pengujian
 
-Simpan bukti aktual di `bukti/tampilan.png`. Catat minimal dua hasil uji aktual di README utama, lalu tautkan ke bukti tersebut.
+Screenshot tampilan aplikasi:
+
+[Lihat Bukti Tampilan](bukti/tampilan.png)
+
+## Kesimpulan
+
+Aplikasi Panel Sesi Belajar menerapkan konsep React dasar dan lifecycle, meliputi class component, function component, props, rest props, useState, serta useEffect dengan cleanup untuk mengelola interval timer.
